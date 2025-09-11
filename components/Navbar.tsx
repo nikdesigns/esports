@@ -1,39 +1,27 @@
-// components/Navbar.tsx
 'use client';
-
-import Link from 'next/link';
 import React from 'react';
+import Link from 'next/link';
 
 export default function Navbar() {
   return (
-    <nav className="w-full border-b border-[rgba(255,255,255,0.03)] bg-[rgba(255,255,255,0.02)] backdrop-blur-sm">
-      <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-full bg-gradient-to-br from-accent to-neon flex items-center justify-center text-black font-bold shadow-neo">
+    <nav className="w-full border-b border-[rgba(255,255,255,0.03)] bg-[rgba(255,255,255,0.02)]">
+      <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2">
+          <div className="w-9 h-9 rounded-full bg-[var(--accent)] flex items-center justify-center text-black font-bold">
             D
           </div>
-          <div>
-            <div className="text-lg font-semibold">Dota Esports Hub</div>
-            <div className="text-xs text-muted">Dota 2 • Esports • Stats</div>
-          </div>
+          <span className="font-semibold text-sm">Dota Esports Hub</span>
         </Link>
-
-        <div className="flex items-center gap-3">
-          <Link
-            href="/heroes"
-            className="text-sm px-3 py-2 rounded-md hover:bg-[rgba(255,255,255,0.02)]"
-          >
+        <div className="flex items-center gap-4 text-sm">
+          <Link href="/heroes" className="hover:text-[var(--accent)]">
             Heroes
           </Link>
-          <Link
-            href="/leaderboards"
-            className="text-sm px-3 py-2 rounded-md hover:bg-[rgba(255,255,255,0.02)]"
-          >
+          <Link href="/matches" className="hover:text-[var(--accent)]">
+            Matches
+          </Link>
+          <Link href="/leaderboards" className="hover:text-[var(--accent)]">
             Leaderboards
           </Link>
-          <button className="text-sm bg-[rgba(255,255,255,0.03)] px-3 py-2 rounded-md">
-            Sign in
-          </button>
         </div>
       </div>
     </nav>
