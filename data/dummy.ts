@@ -1,5 +1,53 @@
 // data/dummy.ts
-export const heroes = [
+export type Hero = {
+  id: number;
+  name: string;
+  role: string;
+  img: string;
+  win: number;
+  pick: number;
+};
+
+export type Match = {
+  id: string;
+  title: string;
+  date: string;
+  result: string;
+  duration?: number;
+  winner?: string;
+  status: 'live' | 'upcoming' | 'finished';
+  subtitle?: string;
+};
+
+export type Player = {
+  id: number;
+  name: string;
+  mmr: number;
+  avatar: string;
+  team?: string;
+  country?: string;
+  recent?: string;
+};
+
+export type Team = {
+  id: string;
+  name: string;
+  logo: string;
+  region?: string;
+  record?: string;
+  rating?: number;
+  points?: number;
+};
+
+export type Tournament = {
+  id: string;
+  name: string;
+  date?: string;
+  prize?: string;
+  teams?: number;
+};
+
+export const heroes: Hero[] = [
   {
     id: 1,
     name: 'Invoker',
@@ -66,7 +114,7 @@ export const heroes = [
   },
 ];
 
-export const matches = [
+export const matches: Match[] = [
   {
     id: 'm1',
     title: 'Eternal Fire vs Night Owls',
@@ -75,6 +123,7 @@ export const matches = [
     duration: 48,
     winner: 'Eternal Fire',
     status: 'finished',
+    subtitle: 'Group Stage',
   },
   {
     id: 'm2',
@@ -84,6 +133,7 @@ export const matches = [
     duration: 36,
     winner: 'Dire Dynasty',
     status: 'finished',
+    subtitle: 'Quarterfinals',
   },
   {
     id: 'm3',
@@ -93,6 +143,7 @@ export const matches = [
     duration: 52,
     winner: 'Roshan Slayers',
     status: 'live',
+    subtitle: 'Playoffs, Day 1',
   },
   {
     id: 'm4',
@@ -102,6 +153,7 @@ export const matches = [
     duration: 0,
     winner: '',
     status: 'upcoming',
+    subtitle: 'Upcoming',
   },
   {
     id: 'm5',
@@ -111,6 +163,7 @@ export const matches = [
     duration: 44,
     winner: 'Blink Dagger Clan',
     status: 'finished',
+    subtitle: 'Group Stage',
   },
   {
     id: 'm6',
@@ -120,17 +173,50 @@ export const matches = [
     duration: 50,
     winner: 'Ancients United',
     status: 'finished',
+    subtitle: 'Semifinals',
   },
 ];
 
-export const topPlayers = [
-  { id: 101, name: 'PlayerOne', mmr: 8123, avatar: '/images/players/p1.png' },
-  { id: 102, name: 'ShadowBlade', mmr: 7910, avatar: '/images/players/p2.png' },
-  { id: 103, name: 'ArcWarden', mmr: 7650, avatar: '/images/players/p3.png' },
-  { id: 104, name: 'MoonMeander', mmr: 7332, avatar: '/images/players/p4.png' },
+export const topPlayers: Player[] = [
+  {
+    id: 101,
+    name: 'PlayerOne',
+    mmr: 8123,
+    avatar: '/images/players/p1.png',
+    team: 'Radiant',
+    country: 'EU',
+    recent: 'W W L W',
+  },
+  {
+    id: 102,
+    name: 'ShadowBlade',
+    mmr: 7910,
+    avatar: '/images/players/p2.png',
+    team: 'Dire',
+    country: 'NA',
+    recent: 'W L W W',
+  },
+  {
+    id: 103,
+    name: 'ArcWarden',
+    mmr: 7650,
+    avatar: '/images/players/p3.png',
+    team: 'Ancients United',
+    country: 'SEA',
+    recent: 'L W L L',
+  },
+  {
+    id: 104,
+    name: 'MoonMeander',
+    mmr: 7332,
+    avatar: '/images/players/p4.png',
+    team: 'Eternal Fire',
+    country: 'CIS',
+    recent: 'W W W L',
+  },
 ];
 
-export const teams = [
+export const teams: Team[] = [
   {
     id: 't1',
     name: 'Team Radiant',
@@ -187,7 +273,7 @@ export const teams = [
   },
 ];
 
-export const tournaments = [
+export const tournaments: Tournament[] = [
   {
     id: 'tr1',
     name: 'European Pro League',
