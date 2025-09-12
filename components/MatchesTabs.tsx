@@ -19,7 +19,7 @@ export default function MatchesTabs() {
   return (
     <div>
       {/* Tabs */}
-      <div className="flex items-center gap-3 border-b border-gray-100 pb-2 mb-3">
+      <div className="flex items-center gap-4 border-b border-gray-100 pb-2 mb-3">
         <button
           onClick={() => setTab('recent')}
           className={`text-sm py-1 ${tab === 'recent' ? 'font-semibold text-gray-900' : 'text-gray-600'}`}
@@ -31,7 +31,7 @@ export default function MatchesTabs() {
           onClick={() => setTab('live')}
           className={`flex items-center gap-2 text-sm py-1 ${tab === 'live' ? 'font-semibold text-gray-900' : 'text-gray-600'}`}
         >
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-red-600 blink-dot" />
+          <span className="inline-block w-2.5 h-2.5 rounded-full bg-red-600" />
           Live
           <span className="text-xs text-gray-500 ml-1">
             ({liveMatches.length})
@@ -74,7 +74,7 @@ export default function MatchesTabs() {
                 <div className="mt-1">
                   {m.status === 'live' ? (
                     <div className="flex items-center gap-2">
-                      <span className="inline-block w-2.5 h-2.5 rounded-full bg-red-600 blink-dot" />
+                      <span className="inline-block w-2.5 h-2.5 rounded-full bg-red-600" />
                       <span className="text-xs text-red-600 font-medium">
                         LIVE
                       </span>

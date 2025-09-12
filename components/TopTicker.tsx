@@ -13,8 +13,8 @@ export default function TopTicker() {
   return (
     <div className="bg-white border-b border-gray-100">
       <div className="max-w-6xl mx-auto px-4 py-2 text-sm text-gray-700 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <strong className="text-xs text-gray-900 font-serif">Latest</strong>
+        <div className="flex items-center gap-3">
+          <strong className="text-xs font-serif text-gray-900">Latest</strong>
           <div className="hidden sm:block">
             <span className="text-sm text-gray-700">{items[0]}</span>
           </div>
