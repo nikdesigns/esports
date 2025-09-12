@@ -1,62 +1,95 @@
+// components/MatchesTabs.tsx
 'use client';
-import React, { useState } from 'react';
-import { matches as allMatches } from '@/data/dummy';
 
-const tabs = ['Live', 'Upcoming', 'Finished'];
+import React, { useState } from 'react';
+import { matches as dummyMatches } from '@/data/dummy';
+
+type TabKey = 'recent' | 'live' | 'upcoming';
 
 export default function MatchesTabs() {
-  const [active, setActive] = useState('Live');
+  const [tab, setTab] = useState<TabKey>('recent');
 
-  const filtered = allMatches.filter((m) => {
-    if (active === 'Live') return m.status === 'live';
-    if (active === 'Upcoming') return m.status === 'upcoming';
-    return m.status === 'finished';
-  });
+  const liveMatches = dummyMatches.filter((m) => m.status === 'live');
+  const upcoming = dummyMatches.filter((m) => m.status === 'upcoming');
+  const recent = dummyMatches.filter((m) => m.status === 'finished');
+
+  const list =
+    tab === 'live' ? liveMatches : tab === 'upcoming' ? upcoming : recent;
 
   return (
-    <div className="bg-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.03)] rounded-xl card-dense">
-      <div className="flex items-center gap-3 mb-3">
-        {tabs.map((t) => (
-          <button
-            key={t}
-            onClick={() => setActive(t)}
-            className={`px-3 py-1 rounded-md text-sm ${
-              active === t
-                ? 'bg-[var(--accent)] text-black font-medium'
-                : 'text-muted'
-            }`}
-          >
-            {t}
-          </button>
-        ))}
+    <div>
+      {/* Tabs */}
+      <div className="flex items-center gap-3 border-b border-gray-100 pb-2 mb-3">
+        <button
+          onClick={() => setTab('recent')}
+          className={`text-sm py-1 ${tab === 'recent' ? 'font-semibold text-gray-900' : 'text-gray-600'}`}
+        >
+          Recent
+        </button>
+
+        <button
+          onClick={() => setTab('live')}
+          className={`flex items-center gap-2 text-sm py-1 ${tab === 'live' ? 'font-semibold text-gray-900' : 'text-gray-600'}`}
+        >
+          <span className="inline-block w-2.5 h-2.5 rounded-full bg-red-600 blink-dot" />
+          Live
+          <span className="text-xs text-gray-500 ml-1">
+            ({liveMatches.length})
+          </span>
+        </button>
+
+        <button
+          onClick={() => setTab('upcoming')}
+          className={`text-sm py-1 ${tab === 'upcoming' ? 'font-semibold text-gray-900' : 'text-gray-600'}`}
+        >
+          Upcoming
+        </button>
       </div>
 
-      <table className="w-full compact-table">
-        <thead>
-          <tr>
-            <th className="text-left pl-0">Match</th>
-            <th>Time</th>
-            <th className="text-right">Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filtered.map((m) => (
-            <tr key={m.id} className="row-divider">
-              <td className="pl-0">
-                <div className="font-medium">{m.title}</div>
-                <div className="small-muted">{m.date}</div>
-              </td>
-              <td className="small-muted">{m.duration}m</td>
-              <td className="text-right">
-                <span className="font-semibold">{m.result}</span>
-                {m.status === 'live' && (
-                  <span className="ml-2 badge-live">LIVE</span>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {/* List */}
+      <div className="space-y-2">
+        {list.length === 0 ? (
+          <div className="text-sm text-gray-600">
+            No matches in this category
+          </div>
+        ) : (
+          list.map((m) => (
+            <article
+              key={m.id}
+              className="flex items-center justify-between bg-white border border-gray-100 rounded-sm px-3 py-2"
+            >
+              <div>
+                <div className="text-sm font-medium text-gray-900">
+                  {m.title}
+                </div>
+                <div className="text-xs text-gray-600">
+                  {m.subtitle ?? ''} • {m.date}
+                </div>
+              </div>
+
+              <div className="text-right">
+                <div className="text-sm font-semibold text-gray-800">
+                  {m.result}
+                </div>
+                <div className="mt-1">
+                  {m.status === 'live' ? (
+                    <div className="flex items-center gap-2">
+                      <span className="inline-block w-2.5 h-2.5 rounded-full bg-red-600 blink-dot" />
+                      <span className="text-xs text-red-600 font-medium">
+                        LIVE
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="text-xs text-gray-500 capitalize">
+                      {m.status}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))
+        )}
+      </div>
     </div>
   );
 }

@@ -2,49 +2,28 @@
 'use client';
 
 import React from 'react';
-import { Card, CardBody, CardFooter, Button } from '@heroui/react';
+import type { Hero } from '@/data/dummy';
 
-export default function HeroCard({ hero }: { hero: any }) {
+export default function HeroCard({ hero }: { hero: Hero }) {
   return (
-    <Card className="flex items-center gap-3 bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.03)] shadow-none rounded-[10px]">
-      {/* Image */}
-      <div className="w-28 h-28 flex-shrink-0 rounded-[8px] overflow-hidden bg-black/30">
-        <img
-          src={hero.img}
-          alt={hero.name}
-          className="w-full h-full object-cover"
-        />
+    <div className="bg-white border border-gray-200 rounded-sm p-3 flex flex-col items-center text-center">
+      <img
+        src={hero.img}
+        alt={hero.name}
+        className="w-20 h-20 object-cover rounded-md mb-2"
+      />
+      <div className="text-sm font-semibold text-gray-900">{hero.name}</div>
+      <div className="text-xs text-gray-600 mt-1">{hero.role}</div>
+      <div className="w-full mt-3">
+        <div className="text-xs text-gray-600">Pick</div>
+        <div className="w-full bg-gray-100 h-2 rounded-full overflow-hidden mt-1">
+          <div
+            style={{ width: `${Math.min(100, hero.pick * 10)}%` }}
+            className="h-2 bg-gray-700"
+          />
+        </div>
+        <div className="text-xs text-gray-700 mt-1">{hero.win}% win</div>
       </div>
-
-      {/* Content */}
-      <CardBody className="p-0 flex-1">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h4 className="h-compact text-white truncate">{hero.name}</h4>
-            <div className="muted-compact mt-1">{hero.role}</div>
-          </div>
-
-          <div className="text-right">
-            <div className="text-sm font-semibold">{hero.win}%</div>
-            <div className="muted-compact mt-1">{hero.pick}% pick</div>
-          </div>
-        </div>
-      </CardBody>
-
-      <CardFooter className="p-0">
-        <div className="flex items-center gap-2 ml-2">
-          <Button
-            size="sm"
-            variant="solid"
-            className="px-3 py-1 text-sm bg-[var(--accent)] text-black"
-          >
-            View
-          </Button>
-          <Button size="sm" variant="outline" className="px-3 py-1 text-sm">
-            Compare
-          </Button>
-        </div>
-      </CardFooter>
-    </Card>
+    </div>
   );
 }
