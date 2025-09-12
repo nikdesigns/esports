@@ -131,9 +131,9 @@ function RightSidebar({ matchesList }: { matchesList: any[] }) {
     <div className="space-y-4">
       <div>
         <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-3">
-            <div className="w-3.5 h-3.5 rounded-full bg-[var(--accent)] shadow-neo" />
-            <div className="text-sm font-semibold">LIVE matches</div>
+          <div className="flex items-center gap-2">
+            <div className="w-2.5 h-2.5 rounded-full bg-red-500 blink-dot" />
+            <span className="text-sm font-semibold text-red-400">LIVE</span>
           </div>
           <div className="text-xs text-muted">Dota 2</div>
         </div>
