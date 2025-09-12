@@ -4,6 +4,87 @@
 
 @plugin "./hero.cjs";
 
+/* -----------------------------
+  Fix for Tailwind arbitrary selector parsing in plain CSS
+  - Many components use classes like: bg-[rgba(255,255,255,0.02)]
+  - Plain CSS must escape those class names (see below) OR use safe utility classes.
+  Keep both for backwards compatibility; later you can replace JSX usages with the utility names.
+------------------------------*/
+
+/* ---- Escaped selectors (exact matches for arbitrary classes used in JSX) ----
+   NOTE: these are escaped so the CSS parser accepts them.
+   If you add other arbitrary classes, add their escaped variants here (or replace JSX to use utilities).
+*/
+
+.bg-\[rgba\(255\,255\,255\,0\.02\)\] {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+.bg-\[rgba\(255\,255\,255\,0\.01\)\] {
+  background: rgba(255, 255, 255, 0.01) !important;
+}
+.bg-\[rgba\(0\,0\,0\,0\.45\)\] {
+  background: rgba(0, 0, 0, 0.45) !important;
+}
+.border-\[rgba\(255\,255\,255\,0\.03\)\] {
+  border-color: rgba(255, 255, 255, 0.03) !important;
+}
+.border-\[rgba\(255\,255\,255\,0\.02\)\] {
+  border-color: rgba(255, 255, 255, 0.02) !important;
+}
+.border-\[rgba\(255\,255\,255\,0\.01\)\] {
+  border-color: rgba(255, 255, 255, 0.01) !important;
+}
+
+/* ---- Friendly utility classes (use these instead of arbitrary classes in JSX) ----
+   Replace occurrences like: className="bg-[rgba(255,255,255,0.02)]"
+   with: className="bg-ghost"
+*/
+.bg-ghost {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+.bg-ghost-01 {
+  background: rgba(255, 255, 255, 0.01) !important;
+}
+.bg-overlay-dark {
+  background: rgba(0, 0, 0, 0.45) !important;
+}
+
+.border-subtle {
+  border-color: rgba(255, 255, 255, 0.03) !important;
+}
+.border-subtle-02 {
+  border-color: rgba(255, 255, 255, 0.02) !important;
+}
+.border-subtle-01 {
+  border-color: rgba(255, 255, 255, 0.01) !important;
+}
+
+/* ---- small helpers kept from previous theme for completeness ---- */
+
+:root {
+  --muted: #6b7280;
+  --muted-2: #9ca3af;
+  --text: #111827;
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+}
+
+/* Blink animation */
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0.25;
+  }
+}
+.blink-dot {
+  animation: blink 1.5s infinite ease-in-out;
+}
+
 :root {
   --bg: #05060a;
   --surface: #0b1220;
@@ -289,4 +370,53 @@ img {
   .print-hidden {
     display: none !important;
   }
+}
+
+:root {
+  --accent: #39ff14; /* neon green */
+  --muted: rgba(255, 255, 255, 0.65);
+}
+
+/* compact tweaks */
+.text-muted {
+  color: rgba(255, 255, 255, 0.65);
+}
+body,
+html {
+  line-height: 1.3;
+}
+
+/* neon accent helpers */
+.badge-accent {
+  background: linear-gradient(
+    90deg,
+    rgba(57, 255, 20, 0.12),
+    rgba(57, 255, 20, 0.06)
+  );
+  color: var(--accent);
+}
+.border-accent {
+  border-color: rgba(57, 255, 20, 0.14);
+}
+
+/* small utility */
+.table-compact td,
+.table-compact th {
+  padding: 6px 8px;
+}
+
+/* keep blink animation */
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0.2;
+  }
+}
+.blink-dot {
+  animation: blink 1.5s infinite ease-in-out;
 }
